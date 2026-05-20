@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.20 写给 TA 的话</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; min-height: 100vh; overflow-x: hidden;
+  font-family: 'Noto Serif SC', Georgia, serif; color: #fff;
+}
+
+body {
+  background: linear-gradient(170deg, #1a0010 0%, #3d0025 50%, #5c0035 100%);
+  background-attachment: fixed;
+}
+
+/* ========== 星光粒子背景 ========== */
+.star-container {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.star {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,168,204,0.3) 50%, transparent 70%);
+  animation: star-twinkle ease-in-out infinite alternate;
+}
+@keyframes star-twinkle {
+  0% { opacity: 0.3; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ========== 飘落花瓣背景 ========== */
+.petal-container {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.petal {
+  position: absolute; top: -40px;
+  width: 12px; height: 16px;
+  background: radial-gradient(ellipse at 30% 30%, #ffa8cc, #ff6b9d);
+  border-radius: 50% 50% 50% 0; opacity: 0.5;
+  animation: petal-fall linear infinite; will-change: transform;
+}
+@keyframes petal-fall {
+  0% { transform: translateY(-40px) rotate(0deg) translateX(0); opacity: 0.5; }
+  25% { transform: translateY(25vh) rotate(90deg) translateX(30px); opacity: 0.45; }
+  50% { transform: translateY(50vh) rotate(180deg) translateX(-20px); opacity: 0.4; }
+  75% { transform: translateY(75vh) rotate(270deg) translateX(25px); opacity: 0.3; }
+  100% { transform: translateY(105vh) rotate(360deg) translateX(-10px); opacity: 0.15; }
+}
+
+/* ========== 主内容区 ========== */
+.main-wrapper {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  min-height: 100vh; padding: 40px 16px 60px;
+}
+
+/* ========== 标题 ========== */
+.title-section { text-align: center; margin-bottom: 24px; }
+.main-title {
+  font-size: clamp(28px, 6vw, 48px); font-weight: 700;
+  background: linear-gradient(135deg, #ff6b9d, #ffa8cc, #ffcce0);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; letter-spacing: 2px; margin-bottom: 8px;
+}
+.sub-title { font-size: clamp(14px, 3vw, 18px); color: #ffa8cc; opacity: 0.85; letter-spacing: 1px; }
+
+/* ========== 输入区 ========== */
+.input-section {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px; flex-wrap: wrap; justify-content: center;
+}
+.name-input {
+  padding: 12px 20px; font-size: 18px;
+  font-family: 'Noto Serif SC', Georgia, serif;
+  border: 2px solid rgba(255, 107, 157, 0.5); border-radius: 30px;
+  background: rgba(255, 255, 255, 0.08); color: #ffcce0;
+  outline: none; width: 220px; text-align: center;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.name-input::placeholder { color: rgba(255, 168, 204, 0.4); }
+.name-input:focus { border-color: #ff6b9d; box-shadow: 0 0 20px rgba(255, 107, 157, 0.3); }
+
+.generate-btn {
+  padding: 12px 28px; font-size: 16px;
+  font-family: 'Noto Serif SC', Georgia, serif;
+  border: none; border-radius: 30px;
+  background: linear-gradient(135deg, #ff6b9d, #e91e8c);
+  color: #fff; cursor: pointer; letter-spacing: 2px;
+  transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap;
+}
+.generate-btn:hover { transform: scale(1.05); box-shadow: 0 4px 24px rgba(233, 30, 140, 0.5); }
+.generate-btn:active { transform: scale(0.97); }
+
+/* ========== 花种选择 ========== */
+.flower-select-section {
+  display: flex; gap: 10px; margin-bottom: 16px;
+  flex-wrap: wrap; justify-content: center;
+}
+.flower-select-label { font-size: 14px; color: #ffa8cc; opacity: 0.8; align-self: center; margin-right: 4px; }
+.flower-chip {
+  padding: 6px 16px; font-size: 14px;
+  font-family: 'Noto Serif SC', Georgia, serif;
+  border: 1.5px solid rgba(255, 107, 157, 0.35); border-radius: 20px;
+  background: rgba(255, 107, 157, 0.06); color: #ffa8cc;
+  cursor: pointer; transition: all 0.25s; letter-spacing: 1px;
+}
+.flower-chip:hover { background: rgba(255, 107, 157, 0.18); border-color: #ff6b9d; }
+.flower-chip.active {
+  background: rgba(255, 107, 157, 0.28); border-color: #ff6b9d;
+  color: #fff; box-shadow: 0 0 12px rgba(255, 107, 157, 0.25);
+}
+
+/* ========== 错误提示 ========== */
+.error-hint {
+  color: #ff6b9d; font-size: 14px; margin-bottom: 8px;
+  opacity: 0; transition: opacity 0.3s; height: 20px;
+}
+.error-hint.show { opacity: 1; }
+
+/* ========== 惊喜遮罩 ========== */
+.surprise-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(ellipse at center, rgba(26, 0, 16, 0.92) 0%, rgba(10, 0, 8, 0.98) 100%);
+  z-index: 100; display: none; flex-direction: column;
+  align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.8s ease;
+  overflow: hidden;
+}
+/* 惊喜层星空背景 */
+.surprise-overlay::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,168,204,0.6), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 160px 120px, rgba(255,168,204,0.7), transparent),
+    radial-gradient(2px 2px at 200px 50px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 250px 160px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 300px 90px, rgba(255,168,204,0.5), transparent),
+    radial-gradient(1px 1px at 350px 200px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 400px 150px, rgba(255,255,255,0.6), transparent);
+  background-size: 450px 250px;
+  animation: starfield-drift 60s linear infinite;
+  opacity: 0.6;
+}
+@keyframes starfield-drift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-250px); }
+}
+.surprise-overlay.visible { display: flex; }
+.surprise-overlay.fade-in { opacity: 1; }
+.surprise-overlay.fade-out { opacity: 0; }
+
+.surprise-canvas-wrap {
+  width: 90%; max-width: 480px; aspect-ratio: 1;
+  position: relative;
+}
+#surpriseCanvas { width: 100%; height: 100%; display: block; }
+
+.surprise-text-area {
+  text-align: center; margin-top: 24px; padding: 0 20px;
+  position: relative; z-index: 2;
+}
+
+/* 名字光晕打字机效果 */
+.surprise-name {
+  font-size: clamp(24px, 6vw, 38px); font-weight: 700;
+  color: #fff; letter-spacing: 4px; margin-bottom: 16px;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  text-shadow: 0 0 30px rgba(255, 107, 157, 0.8), 0 0 60px rgba(255, 107, 157, 0.4);
+}
+.surprise-name.show { opacity: 1; transform: translateY(0); }
+.surprise-name .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px) scale(0.5);
+  animation: char-reveal 0.5s ease forwards;
+  text-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+}
+@keyframes char-reveal {
+  0% { opacity: 0; transform: translateY(20px) scale(0.5); filter: blur(10px); }
+  50% { filter: blur(5px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+/* 情话呼吸脉动效果 */
+.surprise-love-text {
+  font-size: clamp(16px, 3.5vw, 22px); color: #ffcce0;
+  line-height: 2; letter-spacing: 1px;
+  opacity: 0; transform: translateY(15px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  animation: breathe 3s ease-in-out infinite;
+}
+.surprise-love-text.show { opacity: 1; transform: translateY(0); }
+@keyframes breathe {
+  0%, 100% { 
+    text-shadow: 0 0 10px rgba(255, 107, 157, 0.3);
+    transform: scale(1);
+  }
+  50% { 
+    text-shadow: 0 0 25px rgba(255, 107, 157, 0.6), 0 0 50px rgba(255, 107, 157, 0.3);
+    transform: scale(1.02);
+  }
+}
+
+/* 多行情话的逐行动画 */
+.surprise-love-text .line {
+  display: block;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: line-reveal 0.6s ease forwards;
+}
+@keyframes line-reveal {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.surprise-hint {
+  margin-top: 20px; font-size: 13px; color: rgba(255, 168, 204, 0.5);
+  opacity: 0; transition: opacity 0.5s ease 2.5s;
+  animation: hint-pulse 2s ease-in-out infinite;
+}
+.surprise-hint.show { opacity: 1; }
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+
+.surprise-actions {
+  margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  opacity: 0; transition: opacity 0.5s ease 2.8s;
+}
+.surprise-actions.show { opacity: 1; }
+
+.surprise-btn {
+  padding: 10px 24px; font-size: 14px;
+  font-family: 'Noto Serif SC', Georgia, serif;
+  border: 1.5px solid rgba(255, 107, 157, 0.5); border-radius: 24px;
+  background: rgba(255, 107, 157, 0.15); color: #ffa8cc;
+  cursor: pointer; transition: all 0.25s; letter-spacing: 1px;
+}
+.surprise-btn:hover { background: rgba(255, 107, 157, 0.3); border-color: #ff6b9d; }
+.surprise-btn.primary { background: linear-gradient(135deg, #ff6b9d, #e91e8c); border: none; color: #fff; }
+
+/* ========== 展示区（生成后展示） ========== */
+.display-section {
+  width: 100%; max-width: 600px; display: none;
+  flex-direction: column; align-items: center;
+}
+.display-section.visible { display: flex; }
+
+.flower-canvas-wrapper {
+  position: relative; width: 100%; max-width: 560px;
+  aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden;
+  margin-bottom: 24px;
+  background: radial-gradient(ellipse at center, rgba(92, 0, 53, 0.6), rgba(26, 0, 16, 0.8));
+  box-shadow: 0 8px 40px rgba(255, 107, 157, 0.15);
+}
+#flowerCanvas { width: 100%; height: 100%; display: block; }
+
+.love-card {
+  width: 100%; max-width: 560px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px; padding: 32px 28px;
+  text-align: center; margin-bottom: 28px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  animation: card-fade-in 0.8s ease;
+}
+@keyframes card-fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.love-text { font-size: clamp(18px, 4vw, 24px); line-height: 2; color: #ffcce0; letter-spacing: 1px; }
+
+.action-section {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  justify-content: center; margin-bottom: 40px;
+}
+.action-btn {
+  padding: 10px 22px; font-size: 14px;
+  font-family: 'Noto Serif SC', Georgia, serif;
+  border: 1.5px solid rgba(255, 107, 157, 0.5); border-radius: 24px;
+  background: rgba(255, 107, 157, 0.12); color: #ffa8cc;
+  cursor: pointer; transition: all 0.25s; letter-spacing: 1px;
+}
+.action-btn:hover { background: rgba(255, 107, 157, 0.3); border-color: #ff6b9d; box-shadow: 0 2px 16px rgba(255, 107, 157, 0.2); }
+.action-btn:active { transform: scale(0.96); }
+
+/* ========== Toast ========== */
+.toast {
+  position: fixed; bottom: 40px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: rgba(255, 107, 157, 0.9); color: #fff;
+  padding: 10px 28px; border-radius: 24px; font-size: 14px;
+  letter-spacing: 1px; opacity: 0; transition: all 0.35s ease;
+  pointer-events: none; z-index: 999;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ========== 响应式 ========== */
+@media (max-width: 420px) {
+  .main-wrapper { padding: 28px 12px 40px; }
+  .input-section { gap: 8px; }
+  .name-input { width: 180px; font-size: 16px; padding: 10px 16px; }
+  .generate-btn { padding: 10px 20px; font-size: 14px; }
+  .love-card { padding: 24px 18px; }
+  .action-btn { padding: 8px 16px; font-size: 13px; }
+  .flower-chip { padding: 5px 12px; font-size: 13px; }
+  .surprise-canvas-wrap { width: 95%; }
+}
+</style>
+</head>
+<body>
+
+<div class="star-container" id="starContainer"></div>
+<div class="petal-container" id="petalContainer"></div>
+
+<div class="main-wrapper">
+  <section class="title-section">
+    <h1 class="main-title">5.20 写给 TA 的话</h1>
+    <p class="sub-title">输入 TA 的名字，选一朵花，送 TA 一个小惊喜</p>
+  </section>
+
+  <section class="input-section">
+    <input type="text" class="name-input" id="nameInput" placeholder="TA 的名字" maxlength="6" aria-label="输入TA的名字">
+    <button class="generate-btn" id="generateBtn">送出惊喜</button>
+  </section>
+
+  <!-- 花种选择 -->
+  <section class="flower-select-section">
+    <span class="flower-select-label">选一朵花：</span>
+    <button class="flower-chip active" data-flower="rose">玫瑰</button>
+    <button class="flower-chip" data-flower="lily">百合</button>
+    <button class="flower-chip" data-flower="sunflower">向日葵</button>
+    <button class="flower-chip" data-flower="sakura">樱花</button>
+    <button class="flower-chip" data-flower="lavender">薰衣草</button>
+  </section>
+
+  <p class="error-hint" id="errorHint">请输入 TA 的名字</p>
+
+  <!-- 展示区（惊喜结束后显示） -->
+  <section class="display-section" id="displaySection">
+    <div class="flower-canvas-wrapper">
+      <canvas id="flowerCanvas"></canvas>
+    </div>
+    <div class="love-card" id="loveCard">
+      <p class="love-text" id="loveText"></p>
+    </div>
+    <div class="action-section">
+      <button class="action-btn" id="modeToggleBtn">换藏头诗</button>
+      <button class="action-btn" id="reshuffleBtn">再生一首</button>
+      <button class="action-btn" id="replayBtn">再看惊喜</button>
+      <button class="action-btn" id="shareLinkBtn">分享链接</button>
+      <button class="action-btn" id="saveBtn">保存图片</button>
+      <button class="action-btn" id="copyBtn">复制情话</button>
+    </div>
+  </section>
+</div>
+
+<!-- 惊喜全屏遮罩 -->
+<div class="surprise-overlay" id="surpriseOverlay">
+  <div class="surprise-canvas-wrap">
+    <canvas id="surpriseCanvas"></canvas>
+  </div>
+  <div class="surprise-text-area">
+    <p class="surprise-name" id="surpriseName"></p>
+    <p class="surprise-love-text" id="surpriseLoveText"></p>
+    <p class="surprise-hint" id="surpriseHint">这是送给你的专属花语</p>
+    <div class="surprise-actions" id="surpriseActions">
+      <button class="surprise-btn primary" id="surpriseCloseBtn">收下这份惊喜</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // ==================== 飘落花瓣 ====================
+  (function initPetals() {
+    var container = document.getElementById('petalContainer');
+    for (var i = 0; i < 50; i++) {
+      var petal = document.createElement('div');
+      petal.className = 'petal';
+      var leftPos = Math.random() * 100;
+      var size = 8 + Math.random() * 12;
+      var duration = 8 + Math.random() * 12;
+      var delay = Math.random() * duration;
+      var hue = Math.random() > 0.5 ? '0' : '20';
+      petal.style.cssText =
+        'left:' + leftPos + '%;width:' + size + 'px;height:' + (size * 1.3) + 'px;' +
+        'animation-duration:' + duration + 's;animation-delay:-' + delay + 's;' +
+        'opacity:' + (0.2 + Math.random() * 0.35) + ';filter:hue-rotate(' + hue + 'deg);';
+      container.appendChild(petal);
+    }
+  })();
+
+  // ==================== 星光粒子 ====================
+  (function initStars() {
+    var container = document.getElementById('starContainer');
+    for (var i = 0; i < 60; i++) {
+      var star = document.createElement('div');
+      star.className = 'star';
+      var leftPos = Math.random() * 100;
+      var topPos = Math.random() * 100;
+      var size = 1 + Math.random() * 3;
+      var duration = 2 + Math.random() * 4;
+      var delay = Math.random() * duration;
+      star.style.cssText =
+        'left:' + leftPos + '%;top:' + topPos + '%;width:' + size + 'px;height:' + size + 'px;' +
+        'animation-duration:' + duration + 's;animation-delay:-' + delay + 's;';
+      container.appendChild(star);
+    }
+  })();
+
+  // ==================== 花种配置 ====================
+  var flowerTypes = {
+    rose: {
+      name: '玫瑰',
+      petalColors: [
+        ['#ff6b9d', '#ffa8cc', '#ffcce0'],
+        ['#e91e8c', '#ff6b9d', '#ffa8cc'],
+        ['#ff85b1', '#ffa8cc', '#ffd6e8'],
+        ['#d44a7a', '#ff6b9d', '#ffa8cc'],
+        ['#ff5c8d', '#ff85b1', '#ffcce0']
+      ],
+      coreColor: ['#fff5f8', '#ffa8cc'],
+      petalCount: [5, 8],
+      petalShape: 'round'
+    },
+    lily: {
+      name: '百合',
+      petalColors: [
+        ['#ffffff', '#fff5f0', '#ffe8e0'],
+        ['#fff0f0', '#ffe0e8', '#ffd0d8'],
+        ['#fffaf5', '#fff0e8', '#ffe0d0'],
+        ['#fff8f0', '#ffeedd', '#ffe0cc'],
+        ['#ffffff', '#ffeee8', '#ffd8d0']
+      ],
+      coreColor: ['#ffee58', '#f9a825'],
+      petalCount: [6, 6],
+      petalShape: 'long'
+    },
+    sunflower: {
+      name: '向日葵',
+      petalColors: [
+        ['#ffd54f', '#ffecb3', '#fff8e1'],
+        ['#ffb300', '#ffd54f', '#ffecb3'],
+        ['#ffc107', '#ffe082', '#fff3c4'],
+        ['#ff8f00', '#ffb300', '#ffd54f'],
+        ['#ffa000', '#ffc107', '#ffe082']
+      ],
+      coreColor: ['#5d4037', '#3e2723'],
+      petalCount: [10, 14],
+      petalShape: 'thin'
+    },
+    sakura: {
+      name: '樱花',
+      petalColors: [
+        ['#ffcdd2', '#fce4ec', '#fff0f5'],
+        ['#f8bbd0', '#fce4ec', '#fff0f5'],
+        ['#f48fb1', '#f8bbd0', '#fce4ec'],
+        ['#ec407a', '#f48fb1', '#fce4ec'],
+        ['#f06292', '#f8bbd0', '#fff0f5']
+      ],
+      coreColor: ['#fff9c4', '#ffee58'],
+      petalCount: [5, 5],
+      petalShape: 'notch'
+    },
+    lavender: {
+      name: '薰衣草',
+      petalColors: [
+        ['#ce93d8', '#e1bee7', '#f3e5f5'],
+        ['#ab47bc', '#ce93d8', '#e1bee7'],
+        ['#ba68c8', '#e1bee7', '#f3e5f5'],
+        ['#9c27b0', '#ce93d8', '#e1bee7'],
+        ['#8e24aa', '#ba68c8', '#e1bee7']
+      ],
+      coreColor: ['#fff9c4', '#ffee58'],
+      petalCount: [4, 6],
+      petalShape: 'tiny'
+    }
+  };
+
+  var currentFlowerType = 'rose';
+
+  // ==================== 情话模板 ====================
+  var loveTemplates = [
+    '你的名字叫{name}，而我喜欢的三个字是你的名字。',
+    '认识{name}的每一天，都像是被春天偷偷吻了一下。',
+    '如果快乐有名字，那一定叫{name}。',
+    '遇见{name}，是我最美的意外。',
+    '这世界那么大，我只想牵着{name}的手慢慢走。',
+    '想把所有星光都折叠成{name}的名字。',
+    '有一种甜叫做{name}在我心里。',
+    '我的世界很小，刚好只能放下{name}。',
+    '如果人生是一首歌，{name}就是最美的那句歌词。',
+    '愿做{name}口袋里的糖，甜她（他）每一个平凡的日子。',
+    '{name}，我在每个想你的瞬间都学会了温柔。',
+    '见过很多风景，最美的是{name}笑起来的样子。',
+    '你问我为何喜欢你，因为你叫{name}，就已经够了。',
+    '把{name}两个字写满整个心里，一点空隙都不留。',
+    '时光那么长，我只想和{name}一起慢慢变老。',
+    '每次看到{name}，心里就开了一整片花园。',
+    '有{name}在的地方，就是我的家。',
+    '{name}，你是我每天最好的理由。',
+    '爱你不需要原因，因为你是{name}，就足够了。',
+    '这世上最动听的声音，是有人喊{name}。'
+  ];
+
+  // ==================== 藏头诗数据库 ====================
+  var acrosticDB = {
+    '爱': ['爱意如花为你开','爱到深处无怨尤','爱你是我最美的决定','爱在心间不须言'],
+    '你': ['你是人间四月天','你的笑颜暖我心','你是我一生守候','你若安好便是晴天'],
+    '我': ['我心只为你跳动','我愿陪你到白头','我的世界因你而美','我用余生写你的名字'],
+    '心': ['心中只有你一人','心心相印到永远','心如花海为你绽放','心甘情愿为你停留'],
+    '情': ['情不知所起一往而深','情深似海永不移','情意绵绵长相守','情长路更长与你同行'],
+    '梦': ['梦里花落知多少只想你','梦里梦外都是你','梦醒时分你在我身旁','梦与实皆因你而甜'],
+    '思': ['思念如潮涌心间','思君如满月夜夜减清辉','思念是最温柔的牵绊','思你念你每一天'],
+    '念': ['念你在每一个清晨','念念不忘必有回响','念你如初见般美好','念你是我每天的习惯'],
+    '喜': ['喜欢你的每一个瞬间','喜乐因你而生','喜欢是乍见之欢爱是久处不厌','喜你如命惜你如金'],
+    '恋': ['恋你如花恋暖阳','恋恋风尘只为等你','恋你的心从未走远','恋爱中的人都是诗人'],
+    '守': ['守住你便守住了全世界','守候你是我最大的幸福','守护你是我一生的使命','守你到老不离不弃'],
+    '相': ['相遇是最美的缘分','相知相守到白头','相伴一生何其有幸','相逢恰似初见时'],
+    '伴': ['伴你走过四季','陪伴是最长情的告白','伴你朝朝暮暮','伴你如初到永久'],
+    '温': ['温柔只给你一人','温暖因你而在','温存你的每个笑容','温柔以待此生不换'],
+    '柔': ['柔情似水佳期如梦','柔柔风里只有你','柔情只为一人留','柔了岁月暖了时光'],
+    '美': ['美好的事就是遇见你','美丽因你而绽放','美好不过你在身边','美梦成真只因有你'],
+    '甜': ['甜蜜是你给的每一天','甜甜的日子甜甜的你','甜在心头只因有你','甜蜜满溢如你的笑'],
+    '星': ['星光不及你眼眸','星辰大海只为你','星河万里不如你','星空下许你一生'],
+    '月': ['月色不及你温柔','月亮代表我的心','月下花前只为你','月圆人更圆因有你'],
+    '花': ['花开只为等你来','花落有你皆是春','花海烂漫不如你笑颜','花间独酌念你名'],
+    '风': ['风起时想你在身旁','风雨同行不离不弃','风轻云淡只因有你','风吹过的都是你的消息'],
+    '晴': ['晴天因你而灿烂','晴空万里不如你在身边','晴朗的日子想与你分享','晴天雨天都想你'],
+    '雪': ['雪落无声爱有意','雪中送暖只因有你','雪花纷飞念你如初','雪白如你的纯洁'],
+    '一': ['一生一世一双人','一见钟情再见倾心','一路上有你苦一点也愿意','一念起万水千山只为你'],
+    '生': ['生生世世只为你','生命因你而完整','生如夏花只为你开','生死契阔与子成说'],
+    '世': ['世间万物唯你珍贵','世间美好与你环环相扣','世世代代不负你','世人万千我只钟你'],
+    '永': ['永远到底有多远我陪你走','永恒是你在我身旁','永不相忘永不相负','永结同心共白头'],
+    '今': ['今生只为你而来','今天的你比昨天更美','今生有幸遇见你','今夜月色真美像你'],
+    '天': ['天天想你天天念你','天涯海角只随你','天长地久有时尽爱你不绝','天赐良缘就是你'],
+    '春': ['春风十里不如你','春暖花开只想见你','春去秋来唯你不改','春夏秋冬都有你'],
+    '如': ['如初见般心动','如花似玉的你','如影随形不离你','如有你便是晴天'],
+    '初': ['初见你的那一秒便知是永恒','初心不忘只为等你','初雪那天想起了你','初见惊艳再见依然'],
+    '见': ['见你第一面便知是缘','见与不见念你在心','见你如见整个春天','见你的路上风都是甜的'],
+    '缘': ['缘分让我们相遇','缘起缘灭唯你不散','缘来是你何其幸','缘定三生只为你'],
+    '许': ['许你一世温柔','许下心愿只为你','许你一生不分离','许你满眼星光'],
+    '深': ['深情不及久伴','深爱无需多言','深藏不露的爱只为你','深海不如情深'],
+    '真': ['真心只为你跳动','真爱无需证明','真情永不变','真心话都写在你名字里'],
+    '小': ['小确幸是每天有你','小小的心装满你','小鹿乱撞只因你','小日子因你而甜'],
+    '明': ['明月清风不如你','明天也要和你在一起','明亮的眼睛只看向你','明知道还愿意为你'],
+    '静': ['静好的岁月因有你','静水流深爱无声','静静想你也是一种幸福','静谧时光唯你入梦'],
+    '安': ['安暖相伴到白首','安心只因你在身边','安安静静喜欢你','安稳岁月与你不负'],
+    '好': ['好想和你到永远','好久不见依然心动','好的爱情是你在身边','好天气好心情好想你'],
+    '笑': ['笑看风云只牵手你','笑容是你最好的妆','笑着走下去因为有你','笑颜如花绽放心间']
+  };
+  var acrosticFallback = [
+    '{char}字写满我的心间','{char}是爱的起点','{char}如星辰照亮我',
+    '{char}落笔便是你','{char}入心头化春风','{char}是你给我的答案',
+    '{char}间万象皆因你美','{char}过余生只想有你','{char}里藏的全是思念',
+    '{char}此一生只为你来'
+  ];
+
+  // ==================== DOM ====================
+  var nameInput = document.getElementById('nameInput');
+  var generateBtn = document.getElementById('generateBtn');
+  var displaySection = document.getElementById('displaySection');
+  var flowerCanvas = document.getElementById('flowerCanvas');
+  var loveText = document.getElementById('loveText');
+  var reshuffleBtn = document.getElementById('reshuffleBtn');
+  var modeToggleBtn = document.getElementById('modeToggleBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var shareLinkBtn = document.getElementById('shareLinkBtn');
+  var saveBtn = document.getElementById('saveBtn');
+  var copyBtn = document.getElementById('copyBtn');
+  var errorHint = document.getElementById('errorHint');
+  var toastEl = document.getElementById('toast');
+  var surpriseOverlay = document.getElementById('surpriseOverlay');
+  var surpriseCanvas = document.getElementById('surpriseCanvas');
+  var surpriseName = document.getElementById('surpriseName');
+  var surpriseLoveText = document.getElementById('surpriseLoveText');
+  var surpriseHint = document.getElementById('surpriseHint');
+  var surpriseActions = document.getElementById('surpriseActions');
+  var surpriseCloseBtn = document.getElementById('surpriseCloseBtn');
+  var flowerChips = document.querySelectorAll('.flower-chip');
+
+  var currentName = '';
+  var currentLoveText = '';
+  var currentMode = 'love';
+  var animFrameId = null;
+  var surpriseAnimId = null;
+
+  // ==================== Toast ====================
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { toastEl.classList.remove('show'); }, 2000);
+  }
+
+  // ==================== 花种选择 ====================
+  flowerChips.forEach(function(chip) {
+    chip.addEventListener('click', function() {
+      flowerChips.forEach(function(c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFlowerType = chip.getAttribute('data-flower');
+      // 如果已生成过，即时刷新
+      if (currentName) {
+        generateFlowers(currentName, flowerCanvas);
+        if (surpriseOverlay.classList.contains('fade-in')) {
+          generateFlowers(currentName, surpriseCanvas);
+        }
+      }
+    });
+  });
+
+  // ==================== 情话生成 ====================
+  function generateLoveText(name) {
+    var idx = Math.floor(Math.random() * loveTemplates.length);
+    return loveTemplates[idx].replace(/\{name\}/g, name);
+  }
+  function generateAcrosticPoem(name) {
+    var lines = [];
+    for (var i = 0; i < name.length; i++) {
+      var ch = name[i];
+      var sentences = acrosticDB[ch] || acrosticFallback.map(function(s) { return s.replace(/\{char\}/g, ch); });
+      var pick, attempts = 0;
+      do { pick = sentences[Math.floor(Math.random() * sentences.length)]; attempts++; }
+      while (lines.length > 0 && lines[lines.length - 1] === pick && attempts < 5);
+      lines.push(pick);
+    }
+    return lines.join('\n');
+  }
+  function generateText(name) {
+    return currentMode === 'acrostic' ? generateAcrosticPoem(name) : generateLoveText(name);
+  }
+
+  // ==================== 花朵绘制 ====================
+  function generateFlowers(name, canvas) {
+    if (animFrameId && canvas === flowerCanvas) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+    if (surpriseAnimId && canvas === surpriseCanvas) { cancelAnimationFrame(surpriseAnimId); surpriseAnimId = null; }
+
+    var wrapper = canvas.parentElement;
+    var dpr = window.devicePixelRatio || 1;
+    var displayW = wrapper.clientWidth;
+    var displayH = wrapper.clientHeight;
+    canvas.width = displayW * dpr;
+    canvas.height = displayH * dpr;
+    canvas.style.width = displayW + 'px';
+    canvas.style.height = displayH + 'px';
+
+    var ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, displayW, displayH);
+
+    // offscreen 采样
+    var offscreen = document.createElement('canvas');
+    offscreen.width = displayW; offscreen.height = displayH;
+    var offCtx = offscreen.getContext('2d');
+    var fontSize = Math.min(displayW / (name.length * 1.1), displayH * 0.55, 140);
+    fontSize = Math.max(fontSize, 40);
+    offCtx.fillStyle = '#ffffff';
+    offCtx.font = 'bold ' + fontSize + 'px "Noto Serif SC", Georgia, serif';
+    offCtx.textAlign = 'center'; offCtx.textBaseline = 'middle';
+    offCtx.fillText(name, displayW / 2, displayH / 2);
+
+    var imageData = offCtx.getImageData(0, 0, displayW, displayH);
+    var pixels = imageData.data;
+    var step = Math.max(6, Math.min(12, Math.floor(fontSize / 14)));
+
+    var anchors = [];
+    for (var y = 0; y < displayH; y += step) {
+      for (var x = 0; x < displayW; x += step) {
+        var idx = (y * displayW + x) * 4;
+        if (pixels[idx + 3] > 100) anchors.push({ x: x, y: y });
+      }
+    }
+
+    // 花种配置
+    var ft = flowerTypes[currentFlowerType];
+    var flowers = [];
+    for (var i = 0; i < anchors.length; i++) {
+      var a = anchors[i];
+      var colorSet = ft.petalColors[i % ft.petalColors.length];
+      var pMin = ft.petalCount[0], pMax = ft.petalCount[1];
+      var petalCount = pMin + Math.floor(Math.random() * (pMax - pMin + 1));
+      var baseRadius = Math.max(3, step * 0.6 + Math.random() * step * 0.5);
+      flowers.push({
+        x: a.x, y: a.y, colorSet: colorSet, petalCount: petalCount,
+        baseRadius: baseRadius, shape: ft.petalShape, coreColor: ft.coreColor,
+        rotation: Math.random() * Math.PI * 2,
+        swaySpeed: 0.3 + Math.random() * 0.7,
+        swayAmount: 0.03 + Math.random() * 0.06,
+        phaseOffset: Math.random() * Math.PI * 2
+      });
+    }
+
+    // 渐入动画参数
+    var startTime = performance.now();
+    var growDuration = 1.8; // 花朵从0长到全尺寸的秒数
+
+    function drawFrame(timestamp) {
+      var elapsed = (timestamp - startTime) / 1000;
+      ctx.clearRect(0, 0, displayW, displayH);
+
+      // 微弱文字底纹
+      ctx.save();
+      ctx.font = 'bold ' + fontSize + 'px "Noto Serif SC", Georgia, serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(255, 107, 157, 0.05)';
+      ctx.fillText(name, displayW / 2, displayH / 2);
+      ctx.restore();
+
+      for (var i = 0; i < flowers.length; i++) {
+        var f = flowers[i];
+        // 逐朵绽放：根据索引延迟
+        var delay = (i / flowers.length) * growDuration;
+        var growProgress = Math.min(1, Math.max(0, (elapsed - delay) / 0.6));
+        // 缓动
+        growProgress = growProgress < 0.5
+          ? 2 * growProgress * growProgress
+          : 1 - Math.pow(-2 * growProgress + 2, 2) / 2;
+
+        if (growProgress <= 0) continue;
+
+        var sway = Math.sin(elapsed * f.swaySpeed + f.phaseOffset) * f.swayAmount;
+        drawFlower(ctx, f.x, f.y, f.baseRadius * growProgress, f.petalCount,
+          f.colorSet, f.coreColor, f.shape, f.rotation + sway, growProgress);
+      }
+
+      var frameId = requestAnimationFrame(drawFrame);
+      if (canvas === flowerCanvas) animFrameId = frameId;
+      else surpriseAnimId = frameId;
+    }
+
+    var fid = requestAnimationFrame(drawFrame);
+    if (canvas === flowerCanvas) animFrameId = fid;
+    else surpriseAnimId = fid;
+  }
+
+  /**
+   * 绘制单朵花（支持不同花型）
+   */
+  function drawFlower(ctx, cx, cy, radius, count, colors, coreColor, shape, rotation, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate(rotation);
+    ctx.globalAlpha = 0.85 * (alpha || 1);
+
+    var petalLength = radius * 1.8;
+    var petalWidth;
+
+    switch (shape) {
+      case 'long': petalWidth = radius * 0.4; petalLength = radius * 2.4; break;
+      case 'thin': petalWidth = radius * 0.35; petalLength = radius * 2.0; break;
+      case 'notch': petalWidth = radius * 0.8; break;
+      case 'tiny': petalWidth = radius * 0.5; petalLength = radius * 1.2; break;
+      default: petalWidth = radius * 0.7; break;
+    }
+
+    for (var i = 0; i < count; i++) {
+      var angle = (Math.PI * 2 / count) * i;
+      ctx.save(); ctx.rotate(angle);
+
+      var grad = ctx.createLinearGradient(0, 0, petalLength, 0);
+      grad.addColorStop(0, colors[2]);
+      grad.addColorStop(0.5, colors[1]);
+      grad.addColorStop(1, colors[0]);
+
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+
+      if (shape === 'notch') {
+        // 樱花：心形花瓣顶部有缺口
+        ctx.bezierCurveTo(petalLength * 0.25, -petalWidth, petalLength * 0.55, -petalWidth * 0.9, petalLength * 0.7, -petalWidth * 0.2);
+        ctx.bezierCurveTo(petalLength * 0.73, 0, petalLength * 0.73, 0, petalLength * 0.7, petalWidth * 0.2);
+        ctx.bezierCurveTo(petalLength * 0.55, petalWidth * 0.9, petalLength * 0.25, petalWidth, 0, 0);
+      } else if (shape === 'tiny') {
+        // 薰衣草：小圆瓣
+        ctx.ellipse(petalLength * 0.5, 0, petalLength * 0.5, petalWidth * 0.5, 0, 0, Math.PI * 2);
+      } else {
+        // 玫瑰/百合/向日葵：标准贝塞尔
+        ctx.bezierCurveTo(petalLength * 0.3, -petalWidth, petalLength * 0.7, -petalWidth, petalLength, 0);
+        ctx.bezierCurveTo(petalLength * 0.7, petalWidth, petalLength * 0.3, petalWidth, 0, 0);
+      }
+
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 花心
+    ctx.beginPath();
+    var coreR = Math.max(1, radius * 0.3);
+    if (shape === 'thin') coreR = Math.max(2, radius * 0.45); // 向日葵大花心
+    ctx.arc(0, 0, coreR, 0, Math.PI * 2);
+    var coreGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, coreR);
+    coreGrad.addColorStop(0, coreColor[0]);
+    coreGrad.addColorStop(1, coreColor[1]);
+    ctx.fillStyle = coreGrad;
+    ctx.globalAlpha = 0.9 * (alpha || 1);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // ==================== 惊喜动画 ====================
+  function showSurprise(name, text) {
+    surpriseOverlay.classList.add('visible');
+    requestAnimationFrame(function() {
+      surpriseOverlay.classList.add('fade-in');
+    });
+
+    // 重置动画状态
+    surpriseName.classList.remove('show');
+    surpriseLoveText.classList.remove('show');
+    surpriseHint.classList.remove('show');
+    surpriseActions.classList.remove('show');
+    surpriseName.innerHTML = '';
+    surpriseLoveText.innerHTML = '';
+
+    // 名字打字机效果
+    var fullName = '致 ' + name;
+    var chars = fullName.split('');
+    chars.forEach(function(char, i) {
+      var span = document.createElement('span');
+      span.className = 'char';
+      span.textContent = char;
+      span.style.animationDelay = (1.2 + i * 0.1) + 's';
+      surpriseName.appendChild(span);
+    });
+
+    // 情话多行逐行效果
+    var lines = text.split('\n');
+    lines.forEach(function(line, i) {
+      var lineSpan = document.createElement('span');
+      lineSpan.className = 'line';
+      lineSpan.textContent = line;
+      lineSpan.style.animationDelay = (1.8 + i * 0.4) + 's';
+      surpriseLoveText.appendChild(lineSpan);
+      if (i < lines.length - 1) {
+        surpriseLoveText.appendChild(document.createElement('br'));
+      }
+    });
+
+    // 生成花朵动画
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function() { generateFlowers(name, surpriseCanvas); });
+    } else {
+      setTimeout(function() { generateFlowers(name, surpriseCanvas); }, 300);
+    }
+
+    // 显示文字容器
+    setTimeout(function() { surpriseName.classList.add('show'); }, 100);
+    setTimeout(function() { surpriseLoveText.classList.add('show'); }, 800);
+    setTimeout(function() { surpriseHint.classList.add('show'); }, 2500);
+    setTimeout(function() { surpriseActions.classList.add('show'); }, 2800);
+
+    // 心形粒子爆发效果
+    createHeartBurst();
+  }
+
+  // 心形粒子爆发
+  function createHeartBurst() {
+    var container = document.createElement('div');
+    container.style.cssText = 'position:fixed;top:50%;left:50%;width:0;height:0;pointer-events:none;z-index:200;';
+    document.body.appendChild(container);
+    
+    var colors = ['#ff6b9d', '#ffa8cc', '#ffcce0', '#ff85b1', '#ffb6c1'];
+    var hearts = [];
+    
+    for (var i = 0; i < 30; i++) {
+      var heart = document.createElement('div');
+      heart.innerHTML = '❤';
+      var size = 12 + Math.random() * 20;
+      var angle = (Math.PI * 2 / 30) * i;
+      var velocity = 100 + Math.random() * 200;
+      var tx = Math.cos(angle) * velocity;
+      var ty = Math.sin(angle) * velocity - 50;
+      var duration = 1000 + Math.random() * 1000;
+      
+      heart.style.cssText = 
+        'position:absolute;font-size:' + size + 'px;color:' + colors[Math.floor(Math.random() * colors.length)] + ';' +
+        'opacity:1;transform:translate(0, 0) scale(1);transition:all ' + duration + 'ms cubic-bezier(0.25, 0.46, 0.45, 0.94);';
+      container.appendChild(heart);
+      hearts.push({ el: heart, tx: tx, ty: ty });
+    }
+    
+    requestAnimationFrame(function() {
+      hearts.forEach(function(h) {
+        h.el.style.transform = 'translate(' + h.tx + 'px, ' + h.ty + 'px) scale(0)';
+        h.el.style.opacity = '0';
+      });
+    });
+    
+    setTimeout(function() { container.remove(); }, 2000);
+  }
+
+  function hideSurprise() {
+    surpriseOverlay.classList.remove('fade-in');
+    surpriseOverlay.classList.add('fade-out');
+    setTimeout(function() {
+      surpriseOverlay.classList.remove('visible', 'fade-out');
+      if (surpriseAnimId) { cancelAnimationFrame(surpriseAnimId); surpriseAnimId = null; }
+    }, 600);
+  }
+
+  // ==================== 渲染情话 ====================
+  function renderLoveText(text) {
+    loveText.innerHTML = '';
+    var lines = text.split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var lineEl = document.createElement('span');
+      lineEl.style.display = 'block';
+      if (currentMode === 'acrostic' && lines[i].length > 0) {
+        var headChar = document.createElement('span');
+        headChar.textContent = lines[i][0];
+        headChar.style.color = '#ff6b9d';
+        headChar.style.fontWeight = '700';
+        headChar.style.fontSize = '1.15em';
+        var restSpan = document.createElement('span');
+        restSpan.textContent = lines[i].substring(1);
+        lineEl.innerHTML = '';
+        lineEl.appendChild(headChar);
+        lineEl.appendChild(restSpan);
+      } else {
+        lineEl.textContent = lines[i];
+      }
+      loveText.appendChild(lineEl);
+      lineEl.style.opacity = '0';
+      lineEl.style.transform = 'translateY(12px)';
+      lineEl.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      lineEl.style.transitionDelay = (i * 0.15) + 's';
+    }
+    requestAnimationFrame(function() {
+      var spans = loveText.querySelectorAll('span[style*="opacity"]');
+      for (var j = 0; j < spans.length; j++) {
+        spans[j].style.opacity = '1';
+        spans[j].style.transform = 'translateY(0)';
+      }
+    });
+  }
+
+  // ==================== 保存图片 ====================
+  function saveImage() {
+    if (!currentName) return;
+    var wrapper = flowerCanvas.parentElement;
+    var displayW = wrapper.clientWidth;
+    var displayH = wrapper.clientHeight;
+    var padding = 40;
+    var lines = currentLoveText.split('\n');
+    var textAreaHeight = Math.max(100, lines.length * 36 + 20);
+    var totalW = displayW + padding * 2;
+    var totalH = displayH + textAreaHeight + padding * 3;
+
+    var exportCanvas = document.createElement('canvas');
+    exportCanvas.width = totalW * 2; exportCanvas.height = totalH * 2;
+    var ectx = exportCanvas.getContext('2d');
+    ectx.scale(2, 2);
+
+    // 背景
+    var bgGrad = ectx.createLinearGradient(0, 0, totalW, totalH);
+    bgGrad.addColorStop(0, '#1a0010'); bgGrad.addColorStop(0.5, '#3d0025'); bgGrad.addColorStop(1, '#5c0035');
+    ectx.fillStyle = bgGrad; ectx.fillRect(0, 0, totalW, totalH);
+
+    // 花朵
+    ectx.drawImage(flowerCanvas, 0, 0, flowerCanvas.width, flowerCanvas.height, padding, padding, displayW, displayH);
+
+    // 情话
+    ectx.textAlign = 'center'; ectx.textBaseline = 'top';
+    var maxWidth = totalW - padding * 2;
+    var textY = displayH + padding * 2;
+
+    for (var li = 0; li < lines.length; li++) {
+      var line = lines[li];
+      if (currentMode === 'acrostic' && line.length > 0) {
+        ectx.fillStyle = '#ff6b9d'; ectx.font = 'bold 22px "Noto Serif SC", Georgia, serif';
+        var headWidth = ectx.measureText(line[0]).width;
+        var restLine = line.substring(1);
+        ectx.fillStyle = '#ffcce0'; ectx.font = '20px "Noto Serif SC", Georgia, serif';
+        var restWidth = ectx.measureText(restLine).width;
+        var startX = totalW / 2 - (headWidth + restWidth) / 2;
+        ectx.textAlign = 'left';
+        ectx.fillStyle = '#ff6b9d'; ectx.font = 'bold 22px "Noto Serif SC", Georgia, serif';
+        ectx.fillText(line[0], startX, textY);
+        ectx.fillStyle = '#ffcce0'; ectx.font = '20px "Noto Serif SC", Georgia, serif';
+        ectx.fillText(restLine, startX + headWidth, textY);
+        ectx.textAlign = 'center';
+      } else {
+        ectx.fillStyle = '#ffcce0'; ectx.font = '20px "Noto Serif SC", Georgia, serif';
+        wrapText(ectx, line, totalW / 2, textY, maxWidth, 30);
+      }
+      textY += 32;
+    }
+
+    var link = document.createElement('a');
+    link.download = '520love_' + currentName + '.png';
+    link.href = exportCanvas.toDataURL('image/png');
+    link.click();
+    showToast('图片已保存！');
+  }
+
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+    var chars = text.split(''); var line = ''; var currentY = y;
+    for (var i = 0; i < chars.length; i++) {
+      var testLine = line + chars[i];
+      if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
+        ctx.fillText(line, x, currentY); line = chars[i]; currentY += lineHeight;
+      } else { line = testLine; }
+    }
+    ctx.fillText(line, x, currentY);
+  }
+
+  // ==================== 复制情话 ====================
+  function copyLoveText() {
+    if (!currentLoveText) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(currentLoveText).then(function() { showToast('复制成功！'); }).catch(function() { fallbackCopy(); });
+    } else { fallbackCopy(); }
+  }
+  function fallbackCopy() {
+    var ta = document.createElement('textarea'); ta.value = currentLoveText;
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('复制成功！'); }
+    catch (e) { showToast('复制失败，请手动复制'); }
+    document.body.removeChild(ta);
+  }
+
+  // ==================== 主流程 ====================
+  function generate() {
+    var name = nameInput.value.trim();
+    if (!name) {
+      errorHint.classList.add('show');
+      setTimeout(function() { errorHint.classList.remove('show'); }, 2000);
+      return;
+    }
+    errorHint.classList.remove('show');
+    currentName = name;
+    currentLoveText = generateText(name);
+
+    // 先播放惊喜动画
+    showSurprise(name, currentLoveText);
+
+    // 同时在背景准备好展示区
+    displaySection.classList.add('visible');
+    renderLoveText(currentLoveText);
+    var card = document.getElementById('loveCard');
+    card.style.animation = 'none'; card.offsetHeight;
+    card.style.animation = 'card-fade-in 0.8s ease';
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function() { generateFlowers(name, flowerCanvas); });
+    } else {
+      setTimeout(function() { generateFlowers(name, flowerCanvas); }, 300);
+    }
+  }
+
+  // ==================== 事件绑定 ====================
+  generateBtn.addEventListener('click', generate);
+  nameInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') generate(); });
+
+  surpriseCloseBtn.addEventListener('click', function() {
+    hideSurprise();
+    setTimeout(function() {
+      displaySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 700);
+  });
+
+  modeToggleBtn.addEventListener('click', function() {
+    if (!currentName) return;
+    if (currentMode === 'love') {
+      currentMode = 'acrostic';
+      modeToggleBtn.textContent = '换回情话';
+      modeToggleBtn.style.borderColor = 'rgba(233, 30, 140, 0.8)';
+      modeToggleBtn.style.background = 'rgba(233, 30, 140, 0.2)';
+    } else {
+      currentMode = 'love';
+      modeToggleBtn.textContent = '换藏头诗';
+      modeToggleBtn.style.borderColor = '';
+      modeToggleBtn.style.background = '';
+    }
+    currentLoveText = generateText(currentName);
+    renderLoveText(currentLoveText);
+    var card = document.getElementById('loveCard');
+    card.style.animation = 'none'; card.offsetHeight;
+    card.style.animation = 'card-fade-in 0.8s ease';
+  });
+
+  reshuffleBtn.addEventListener('click', function() {
+    if (!currentName) return;
+    currentLoveText = generateText(currentName);
+    renderLoveText(currentLoveText);
+    var card = document.getElementById('loveCard');
+    card.style.animation = 'none'; card.offsetHeight;
+    card.style.animation = 'card-fade-in 0.8s ease';
+  });
+
+  replayBtn.addEventListener('click', function() {
+    if (!currentName) return;
+    currentLoveText = generateText(currentName);
+    renderLoveText(currentLoveText);
+    showSurprise(currentName, currentLoveText);
+  });
+
+  saveBtn.addEventListener('click', saveImage);
+  copyBtn.addEventListener('click', copyLoveText);
+
+  // ==================== 分享链接 ====================
+  shareLinkBtn.addEventListener('click', function() {
+    if (!currentName) return;
+    var baseUrl = window.location.origin + window.location.pathname;
+    var shareUrl = baseUrl + '?name=' + encodeURIComponent(currentName) + '&flower=' + currentFlowerType + '&mode=' + currentMode;
+    
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(function() {
+        showToast('分享链接已复制！');
+      }).catch(function() {
+        fallbackCopyLink(shareUrl);
+      });
+    } else {
+      fallbackCopyLink(shareUrl);
+    }
+  });
+
+  function fallbackCopyLink(url) {
+    var ta = document.createElement('textarea');
+    ta.value = url;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('分享链接已复制！');
+    } catch (e) {
+      showToast('复制失败，请联系客服');
+    }
+    document.body.removeChild(ta);
+  }
+
+  // ==================== URL参数检测，自动惊喜模式 ====================
+  function checkUrlParams() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.has('name')) {
+      var name = decodeURIComponent(params.get('name'));
+      var flower = params.get('flower') || 'rose';
+      var mode = params.get('mode') || 'love';
+      
+      // 设置花种
+      if (flower && flowerTypes[flower]) {
+        currentFlowerType = flower;
+        flowerChips.forEach(function(chip) {
+          chip.classList.remove('active');
+          if (chip.getAttribute('data-flower') === flower) {
+            chip.classList.add('active');
+          }
+        });
+      }
+      
+      // 设置模式
+      if (mode === 'acrostic') {
+        currentMode = 'acrostic';
+        modeToggleBtn.textContent = '换回情话';
+        modeToggleBtn.style.borderColor = 'rgba(233, 30, 140, 0.8)';
+        modeToggleBtn.style.background = 'rgba(233, 30, 140, 0.2)';
+      }
+      
+      // 自动生成惊喜
+      currentName = name;
+      currentLoveText = generateText(name);
+      
+      // 填入输入框（可选）
+      nameInput.value = name;
+      
+      // 直接显示惊喜
+      showSurprise(name, currentLoveText);
+      
+      // 准备展示区
+      displaySection.classList.add('visible');
+      renderLoveText(currentLoveText);
+      
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function() { generateFlowers(name, flowerCanvas); });
+      } else {
+        setTimeout(function() { generateFlowers(name, flowerCanvas); }, 300);
+      }
+      
+      // 清理URL参数（可选，保持干净）
+      // history.replaceState(null, '', window.location.pathname);
+    }
+  }
+  checkUrlParams();
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function() {
+    if (!currentName) return;
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() { generateFlowers(currentName, flowerCanvas); }, 300);
+  });
+
+});
+</script>
+</body>
+</html>
